@@ -1,0 +1,9 @@
+create tests for each
+
+Also manually test each. just to make sure.
+
+
+Probably imp,emnt magic link authentication
+
+
+//TODO try to market this app in Russia and ex-USSR countries??

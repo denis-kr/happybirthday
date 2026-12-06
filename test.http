@@ -1,0 +1,49 @@
+### Request magic link (expects 202, empty body)
+POST http://localhost:3000/auth/magic-link HTTP/1.1
+content-type: application/json
+
+{
+    "email": "kravchdennis1@gmail.com"
+}
+
+### Verify magic link (expects 200 with the user and a Set-Cookie: __Host-sid=…; 401 if invalid, expired or already used)
+# Paste the token from the emailed link (…/sign-in/magic?token=XXXX).
+# Tokens are single-use and expire after 15 minutes.
+# REST Client remembers the cookie for the requests below. If it doesn't send it
+# (Secure cookie over http), copy the __Host-sid=… value into @session and
+# uncomment the Cookie lines.
+@magicToken = YdCE3tj7S7Pwhw1UkPtI8mH5aAysl_NC0X2QG0lJts8
+@session = __Host-sid=PASTE_ME
+
+POST http://localhost:3000/auth/verify HTTP/1.1
+content-type: application/json
+
+{
+    "token": "{{magicToken}}"
+}
+
+### Who am I (expects 200 with the user; 401 without a session)
+GET http://localhost:3000/me HTTP/1.1
+# Cookie: {{session}}
+
+### Create person for the signed-in user (userId comes from the session)
+POST http://localhost:3000/people HTTP/1.1
+content-type: application/json
+# Cookie: {{session}}
+
+{
+    "name": "John Doe",
+    "age": 30,
+    "birthday": "1995-06-15",
+    "about": "Friend from university",
+    "job": "Engineer",
+    "hobbies": ["chess", "hiking"]
+}
+
+### List my people
+GET http://localhost:3000/people HTTP/1.1
+# Cookie: {{session}}
+
+### Sign out (expects 204; clears the cookie)
+POST http://localhost:3000/auth/sign-out HTTP/1.1
+# Cookie: {{session}}
